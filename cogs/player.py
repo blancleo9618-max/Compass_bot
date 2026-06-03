@@ -74,7 +74,7 @@ class PlayerCog(commands.Cog, name="プレイヤー管理"):
         if not player:
             embed = discord.Embed(
                 title="❌ 未登録",
-                description="先に `/register` でランクを登録してください。",
+                description="先に `/qc_register` でランクを登録してください。",
                 color=EMBED_COLOR_ERROR
             )
             await interaction.response.send_message(embed=embed, ephemeral=True)

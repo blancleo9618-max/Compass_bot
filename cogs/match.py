@@ -47,7 +47,7 @@ class MatchCog(commands.Cog, name="試合管理"):
         if not player:
             embed = discord.Embed(
                 title="❌ 未登録",
-                description="先に `/register` でランクを登録してください。",
+                description="先に `/qc_register` でランクを登録してください。",
                 color=EMBED_COLOR_ERROR
             )
             await interaction.response.send_message(embed=embed, ephemeral=True)
@@ -78,7 +78,7 @@ class MatchCog(commands.Cog, name="試合管理"):
         if len(queue) >= REQUIRED_PLAYERS:
             embed.add_field(
                 name="🎉 人数が揃いました！",
-                value="`/start_match` でチーム分けを開始してください。",
+                value="`/qc_start_match` でチーム分けを開始してください。",
                 inline=False
             )
         await interaction.response.send_message(embed=embed)
@@ -193,7 +193,7 @@ class MatchCog(commands.Cog, name="試合管理"):
         )
         embed.add_field(
             name="試合結果の記録",
-            value=f"`/result {match_id} 1` または `/result {match_id} 2` で勝チームを記録",
+            value=f"`/qc_result {match_id} 1` または `/qc_result {match_id} 2` で勝チームを記録",
             inline=False
         )
 
